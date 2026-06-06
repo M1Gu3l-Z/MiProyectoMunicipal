@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Municipalidad Provincial de Yau - Sistema de Gesti&oacute;n Documental</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- ==================== LOGIN PAGE ==================== -->
+<div id="loginPage" class="login-page">
+    <div class="login-bg"></div>
+    <div class="container min-vh-100 d-flex align-items-center justify-content-center py-4">
+        <div class="card login-card shadow-lg border-0">
+            <div class="row g-0">
+                <div class="col-lg-5 login-brand d-none d-lg-flex flex-column align-items-center justify-content-center p-4">
+                    <div class="login-logo">
+                        <i class="bi bi-building"></i>
+                    </div>
+                    <h3 class="text-white fw-bold mt-3">Municipalidad Provincial de Yau</h3>
+                    <p class="text-white-50 text-center small">Sistema Inteligente de Gesti&oacute;n Documental y Selecci&oacute;n de Curr&iacute;culos</p>
+                </div>
+                <div class="col-lg-7 p-4 p-lg-5">
+                    <div class="text-center mb-4">
+                        <div class="login-icon-sm d-lg-none mb-3">
+                            <i class="bi bi-building"></i>
+                        </div>
+                        <h4 class="fw-bold">Iniciar Sesi&oacute;n</h4>
+                        <p class="text-muted small">Ingrese sus credenciales para acceder al sistema</p>
+                    </div>
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold text-secondary">Correo electr&oacute;nico</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                                <input type="email" class="form-control" id="loginEmail" placeholder="admin@muniyau.gob.pe" required>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label small fw-semibold text-secondary">Contrase&ntilde;a</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                                <input type="password" class="form-control" id="loginPassword" placeholder="••••••" required>
+                                <button class="btn btn-outline-secondary" type="button" id="togglePassword"><i class="bi bi-eye"></i></button>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold" id="btnLogin">
+                            <i class="bi bi-box-arrow-in-right me-2"></i>Ingresar
+                        </button>
+                    </form>
+                    <div id="loginError" class="alert alert-danger d-none mt-3 small"></div>
+                    <p class="text-center text-muted small mt-3 mb-0">¿Olvid&oacute; su contrase&ntilde;a? Contacte al administrador del sistema</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== MAIN APP ==================== -->
+<div id="appMain" class="app-main d-none">
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="bi bi-building"></i>
+                </div>
+                <div class="sidebar-brand">
+                    <h6 class="fw-bold mb-0">Mun. Provincial de Yau</h6>
+                    <span class="sidebar-subtitle">Sistema de Gesti&oacute;n</span>
+                </div>
+                <button class="btn btn-sm btn-close-white sidebar-close d-lg-none" id="sidebarClose">&times;</button>
+            </div>
+            <hr class="sidebar-divider">
+            <div class="sidebar-user px-3 mb-2">
+                <div class="d-flex align-items-center gap-2">
+                    <div class="avatar avatar-sm bg-accent text-dark rounded-circle d-flex align-items-center justify-content-center fw-bold" id="userAvatar">A</div>
+                    <div class="small">
+                        <div class="fw-semibold text-white" id="userName">Usuario</div>
+                        <span class="text-white-50" style="font-size:11px;" id="userRole">Rol</span>
+                    </div>
+                </div>
+            </div>
+            <hr class="sidebar-divider">
+            <ul class="nav flex-column" id="navMenu">
+                <li class="nav-item">
+                    <a class="nav-link active" data-section="dashboard" href="#">
+                        <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-section="nuevo" href="#">
+                        <i class="bi bi-plus-circle me-2"></i> Nuevo Tr&aacute;mite
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-section="seguimiento" href="#">
+                        <i class="bi bi-search me-2"></i> Seguimiento
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-section="tramites" href="#">
+                        <i class="bi bi-list-ul me-2"></i> Todos los Tr&aacute;mites
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-section="reclutamiento" href="#">
+                        <i class="bi bi-file-earmark-person me-2"></i> Reclutamiento
+                    </a>
+                </li>
+                <li class="nav-item d-none" id="navUsuarios">
+                    <a class="nav-link" data-section="usuarios" href="#">
+                        <i class="bi bi-people me-2"></i> Usuarios
+                    </a>
+                </li>
+                <li class="nav-item d-none" id="navAuditoria">
+                    <a class="nav-link" data-section="auditoria" href="#">
+                        <i class="bi bi-journal-text me-2"></i> Auditor&iacute;a
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-section="reportes" href="#">
+                        <i class="bi bi-download me-2"></i> Reportes
+                    </a>
+                </li>
+                <li class="nav-item mt-3">
+                    <a class="nav-link text-danger" id="logoutBtn" href="#">
+                        <i class="bi bi-box-arrow-right me-2"></i> Cerrar Sesi&oacute;n
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent">
+            <!-- Topbar -->
+            <header class="topbar">
+                <button class="btn btn-link text-dark text-decoration-none d-lg-none" id="menuToggle">
+                    <i class="bi bi-list fs-4"></i>
+                </button>
+                <h5 class="fw-bold mb-0" id="sectionTitle">Dashboard</h5>
+                <div class="ms-auto d-flex align-items-center gap-3">
+                    <div class="dropdown">
+                        <button class="btn btn-link text-dark position-relative text-decoration-none" data-bs-toggle="dropdown" id="notifBtn">
+                            <i class="bi bi-bell fs-5"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none" id="notifBadge">0</span>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end notif-dropdown shadow" id="notifDropdown">
+                            <div class="dropdown-header d-flex justify-content-between align-items-center">
+                                <span class="fw-bold">Notificaciones</span>
+                                <button class="btn btn-sm btn-link text-decoration-none p-0" id="markNotifRead"><small>Marcar le&iacute;das</small></button>
+                            </div>
+                            <div class="notif-list" id="notifList"><small class="text-muted px-3">Cargando...</small></div>
+                        </div>
+                    </div>
+                    <span class="text-muted small d-none d-md-inline" id="fechaActual"></span>
+                </div>
+            </header>
+
+            <div class="content-wrapper" id="contentWrapper">
+
+                <!-- SECTION: DASHBOARD -->
+                <section class="section active" id="section-dashboard">
+                    <div class="row g-3 mb-4">
+                        <div class="col-6 col-md-3">
+                            <div class="card border-0 shadow-sm stat-card">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="stat-icon bg-primary text-white"><i class="bi bi-file-text"></i></div>
+                                        <div>
+                                            <h3 class="fw-bold mb-0" id="statTotal">0</h3>
+                                            <small class="text-muted">Total Tr&aacute;mites</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="card border-0 shadow-sm stat-card">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="stat-icon bg-warning text-dark"><i class="bi bi-clock"></i></div>
+                                        <div>
+                                            <h3 class="fw-bold mb-0" id="statPendientes">0</h3>
+                                            <small class="text-muted">Pendientes</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="card border-0 shadow-sm stat-card">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="stat-icon bg-success text-white"><i class="bi bi-check-circle"></i></div>
+                                        <div>
+                                            <h3 class="fw-bold mb-0" id="statResueltos">0</h3>
+                                            <small class="text-muted">Resueltos</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="card border-0 shadow-sm stat-card">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="stat-icon bg-danger text-white"><i class="bi bi-exclamation-triangle"></i></div>
+                                        <div>
+                                            <h3 class="fw-bold mb-0" id="statCriticos">0</h3>
+                                            <small class="text-muted">Cr&iacute;ticos (Alta)</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-md-8">
+                            <div class="card border-0 shadow-sm h-100">
+                                <div class="card-header bg-white border-bottom-0 pt-3 pb-0">
+                                    <h6 class="fw-bold"><i class="bi bi-bar-chart me-2 text-primary"></i>Tr&aacute;mites por &Aacute;rea</h6>
+                                </div>
+                                <div class="card-body"><canvas id="chartAreas" height="200"></canvas></div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card border-0 shadow-sm h-100">
+                                <div class="card-header bg-white border-bottom-0 pt-3 pb-0">
+                                    <h6 class="fw-bold"><i class="bi bi-pie-chart me-2 text-primary"></i>Por Prioridad</h6>
+                                </div>
+                                <div class="card-body"><canvas id="chartPrioridad" height="200"></canvas></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mt-1">
+                        <div class="col-md-6">
+                            <div class="card border-0 shadow-sm h-100">
+                                <div class="card-header bg-white border-bottom-0 pt-3 pb-0">
+                                    <h6 class="fw-bold"><i class="bi bi-pie-chart me-2 text-success"></i>Por Estado</h6>
+                                </div>
+                                <div class="card-body"><canvas id="chartEstado" height="180"></canvas></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border-0 shadow-sm h-100">
+                                <div class="card-header bg-white border-bottom-0 pt-3 pb-0">
+                                    <h6 class="fw-bold"><i class="bi bi-graph-up me-2 text-info"></i>Tr&aacute;mites por Mes</h6>
+                                </div>
+                                <div class="card-body"><canvas id="chartMes" height="180"></canvas></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mt-1">
+                        <div class="col-12">
+                            <div class="card border-0 shadow-sm">
+                                <div class="card-header bg-white border-bottom-0 pt-3 pb-0 d-flex justify-content-between align-items-center">
+                                    <h6 class="fw-bold"><i class="bi bi-clock-history me-2 text-warning"></i>&Uacute;ltimos Tr&aacute;mites</h6>
+                                    <span class="badge bg-light text-dark" id="statTiempoPromedio">Tiempo promedio: -</span>
+                                </div>
+                                <div class="card-body p-0">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover align-middle mb-0" id="tablaRecientes">
+                                            <thead class="table-light"><tr>
+                                                <th class="ps-3">ID</th>
+                                                <th>Solicitante</th>
+                                                <th>Tr&aacute;mite</th>
+                                                <th>&Aacute;rea</th>
+                                                <th>Prioridad</th>
+                                                <th>Estado</th>
+                                                <th class="pe-3">Fecha</th>
+                                            </tr></thead>
+                                            <tbody></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: NUEVO TRAMITE -->
+                <section class="section" id="section-nuevo">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-white py-3">
+                            <h5 class="fw-bold mb-0"><i class="bi bi-plus-circle text-primary me-2"></i>Registrar Nuevo Tr&aacute;mite</h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="formTramite">
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold">Describa su tr&aacute;mite o solicitud <span class="text-danger">*</span></label>
+                                    <textarea class="form-control" id="txtTramite" rows="3" placeholder="Ej: Solicito la poda urgente de &aacute;rboles en la Av. Principal..." required></textarea>
+                                </div>
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-semibold">Nombre del solicitante</label>
+                                        <input type="text" class="form-control" id="txtSolicitante" placeholder="Juan P&eacute;rez">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label small fw-semibold">DNI</label>
+                                        <input type="text" class="form-control" id="txtDni" placeholder="12345678" maxlength="8">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label small fw-semibold">Tel&eacute;fono</label>
+                                        <input type="text" class="form-control" id="txtTelefono" placeholder="999888777">
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold">Direcci&oacute;n / Ubicaci&oacute;n</label>
+                                    <input type="text" class="form-control" id="txtDireccion" placeholder="Av. Central 123, Yau">
+                                </div>
+                                <button type="button" class="btn btn-outline-primary me-2" id="btnPredecir">
+                                    <i class="bi bi-robot me-1"></i> Analizar con IA
+                                </button>
+                                <button type="submit" class="btn btn-primary" id="btnRegistrar">
+                                    <i class="bi bi-save me-1"></i> Registrar Tr&aacute;mite
+                                </button>
+                                <div id="resultadoIA" class="alert alert-info d-none mt-3">
+                                    <div class="d-flex flex-wrap gap-3 align-items-center">
+                                        <span><i class="bi bi-building me-1"></i><strong>&Aacute;rea:</strong> <span id="iaArea">-</span></span>
+                                        <span id="iaPrioridadBadge" class="badge bg-warning">Prioridad: -</span>
+                                        <span><i class="bi bi-bar-chart me-1"></i><strong>Confianza:</strong> <span id="iaConfianza">-</span></span>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: SEGUIMIENTO -->
+                <section class="section" id="section-seguimiento">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-white py-3">
+                            <h5 class="fw-bold mb-0"><i class="bi bi-search text-primary me-2"></i>Seguimiento de Tr&aacute;mite</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="input-group mb-3">
+                                <input type="text" class="form-control" id="txtBuscarTramite" placeholder="Ingrese el c&oacute;digo del tr&aacute;mite (ej: a1b2c3d4)">
+                                <button class="btn btn-primary" id="btnBuscarTramite"><i class="bi bi-search me-1"></i> Buscar</button>
+                            </div>
+                            <div id="resultadoSeguimiento"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: TODOS LOS TRAMITES -->
+                <section class="section" id="section-tramites">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-white py-3">
+                            <h5 class="fw-bold mb-0"><i class="bi bi-list-ul text-primary me-2"></i>Todos los Tr&aacute;mites</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-2 mb-3">
+                                <div class="col-md-8">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" id="txtFiltroTramites" placeholder="Buscar por texto, &aacute;rea, prioridad o estado...">
+                                        <button class="btn btn-primary" id="btnFiltrar"><i class="bi bi-filter me-1"></i> Filtrar</button>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 text-md-end">
+                                    <button class="btn btn-success btn-sm me-1" id="btnExportExcelTramites"><i class="bi bi-file-earmark-excel"></i> Excel</button>
+                                    <button class="btn btn-danger btn-sm" id="btnExportPDFTramites"><i class="bi bi-file-earmark-pdf"></i> PDF</button>
+                                </div>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle" id="tablaTodos">
+                                    <thead class="table-light"><tr>
+                                        <th class="ps-3">ID</th>
+                                        <th>Solicitante</th>
+                                        <th>Tr&aacute;mite</th>
+                                        <th>&Aacute;rea</th>
+                                        <th>Prioridad</th>
+                                        <th>Estado</th>
+                                        <th class="pe-3">Acci&oacute;n</th>
+                                    </tr></thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: RECLUTAMIENTO -->
+                <section class="section" id="section-reclutamiento">
+                    <div class="card border-0 shadow-sm mb-3">
+                        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                            <h5 class="fw-bold mb-0"><i class="bi bi-file-earmark-person text-primary me-2"></i>Selecci&oacute;n de Curr&iacute;culos</h5>
+                            <button class="btn btn-primary btn-sm" data-bs-toggle="collapse" data-bs-target="#collapseCVForm">
+                                <i class="bi bi-upload me-1"></i> Subir CV
+                            </button>
+                        </div>
+                        <div class="collapse" id="collapseCVForm">
+                            <div class="card-body border-top">
+                                <form id="formCurriculum" enctype="multipart/form-data">
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label small fw-semibold">Nombre del postulante <span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" id="cvNombre" placeholder="Juan P&eacute;rez">
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label class="form-label small fw-semibold">Email</label>
+                                            <input type="email" class="form-control" id="cvEmail" placeholder="juan@mail.com">
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label class="form-label small fw-semibold">Tel&eacute;fono</label>
+                                            <input type="text" class="form-control" id="cvTelefono" placeholder="999888777">
+                                        </div>
+                                    </div>
+                                    <div class="row g-3 mt-1">
+                                        <div class="col-md-4">
+                                            <label class="form-label small fw-semibold">DNI</label>
+                                            <input type="text" class="form-control" id="cvDni" placeholder="12345678" maxlength="8">
+                                        </div>
+                                        <div class="col-md-8">
+                                            <label class="form-label small fw-semibold">Puesto al que postula <span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" id="cvPuesto" placeholder="Ej: T&eacute;cnico en Sistemas">
+                                        </div>
+                                    </div>
+                                    <div class="mb-3 mt-3">
+                                        <label class="form-label small fw-semibold">Perfil requerido <span class="text-danger">*</span></label>
+                                        <textarea class="form-control" id="txtPerfil" rows="2" placeholder="Ej: T&eacute;cnico en inform&aacute;tica con 2 a&ntilde;os de experiencia en soporte t&eacute;cnico..."></textarea>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label small fw-semibold">Archivo CV (PDF) o pegar texto</label>
+                                        <input type="file" class="form-control" id="cvFile" accept=".pdf">
+                                    </div>
+                                    <div class="mb-3">
+                                        <textarea class="form-control" id="txtCurriculum" rows="4" placeholder="O pegue el texto del curr&iacute;culum aqu&iacute;..."></textarea>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" id="btnAnalizarCurriculum">
+                                        <i class="bi bi-brain me-1"></i> Analizar y Guardar
+                                    </button>
+                                </form>
+                                <div id="resultadoCurriculum" class="d-none mt-3"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                            <h6 class="fw-bold mb-0"><i class="bi bi-people me-2 text-primary"></i>Postulantes Registrados</h6>
+                            <div>
+                                <button class="btn btn-outline-success btn-sm me-1" id="btnExportExcelPostulantes"><i class="bi bi-file-earmark-excel"></i></button>
+                                <button class="btn btn-outline-danger btn-sm" id="btnExportPDFPostulantes"><i class="bi bi-file-earmark-pdf"></i></button>
+                            </div>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0" id="tablaPostulantes">
+                                    <thead class="table-light"><tr>
+                                        <th class="ps-3">ID</th>
+                                        <th>Nombre</th>
+                                        <th>Puesto</th>
+                                        <th>Estado</th>
+                                        <th>Puntaje</th>
+                                        <th>Confianza</th>
+                                        <th class="pe-3">Acci&oacute;n</th>
+                                    </tr></thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: USUARIOS -->
+                <section class="section" id="section-usuarios">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                            <h5 class="fw-bold mb-0"><i class="bi bi-people text-primary me-2"></i>Gesti&oacute;n de Usuarios</h5>
+                            <button class="btn btn-primary btn-sm" id="btnNuevoUsuario"><i class="bi bi-person-plus me-1"></i> Nuevo Usuario</button>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0" id="tablaUsuarios">
+                                    <thead class="table-light"><tr>
+                                        <th class="ps-3">ID</th>
+                                        <th>Nombre</th>
+                                        <th>Email</th>
+                                        <th>Rol</th>
+                                        <th>DNI</th>
+                                        <th>Activo</th>
+                                        <th class="pe-3">Acci&oacute;n</th>
+                                    </tr></thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: AUDITORIA -->
+                <section class="section" id="section-auditoria">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-white py-3">
+                            <h5 class="fw-bold mb-0"><i class="bi bi-journal-text text-primary me-2"></i>Registro de Auditor&iacute;a</h5>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0" id="tablaAuditoria">
+                                    <thead class="table-light"><tr>
+                                        <th class="ps-3">Fecha</th>
+                                        <th>Usuario</th>
+                                        <th>Acci&oacute;n</th>
+                                        <th>Tabla</th>
+                                        <th>Registro ID</th>
+                                        <th>IP</th>
+                                        <th class="pe-3">Detalle</th>
+                                    </tr></thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: REPORTES -->
+                <section class="section" id="section-reportes">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-white py-3">
+                            <h5 class="fw-bold mb-0"><i class="bi bi-download text-primary me-2"></i>Reportes</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="card border h-100">
+                                        <div class="card-body text-center p-4">
+                                            <i class="bi bi-file-earmark-pdf text-danger display-4"></i>
+                                            <h6 class="fw-bold mt-2">Reporte de Tr&aacute;mites PDF</h6>
+                                            <p class="small text-muted">Descargar reporte completo de tr&aacute;mites en formato PDF</p>
+                                            <button class="btn btn-danger btn-sm" id="btnReporteTramitesPDF"><i class="bi bi-download me-1"></i> Descargar PDF</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="card border h-100">
+                                        <div class="card-body text-center p-4">
+                                            <i class="bi bi-file-earmark-excel text-success display-4"></i>
+                                            <h6 class="fw-bold mt-2">Reporte de Tr&aacute;mites Excel</h6>
+                                            <p class="small text-muted">Descargar reporte completo de tr&aacute;mites en formato Excel</p>
+                                            <button class="btn btn-success btn-sm" id="btnReporteTramitesExcel"><i class="bi bi-download me-1"></i> Descargar Excel</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="card border h-100">
+                                        <div class="card-body text-center p-4">
+                                            <i class="bi bi-file-earmark-pdf text-danger display-4"></i>
+                                            <h6 class="fw-bold mt-2">Reporte de Postulantes PDF</h6>
+                                            <p class="small text-muted">Descargar reporte de postulantes y CV en formato PDF</p>
+                                            <button class="btn btn-danger btn-sm" id="btnReportePostulantesPDF"><i class="bi bi-download me-1"></i> Descargar PDF</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="card border h-100">
+                                        <div class="card-body text-center p-4">
+                                            <i class="bi bi-file-earmark-excel text-success display-4"></i>
+                                            <h6 class="fw-bold mt-2">Reporte de Postulantes Excel</h6>
+                                            <p class="small text-muted">Descargar reporte de postulantes en formato Excel</p>
+                                            <button class="btn btn-success btn-sm" id="btnReportePostulantesExcel"><i class="bi bi-download me-1"></i> Descargar Excel</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- ==================== MODALS ==================== -->
+<div class="modal fade" id="modalDetalle" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-file-text me-2 text-primary"></i>Detalle del Tr&aacute;mite</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="detalleBody"></div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalPostulante" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-person-badge me-2 text-primary"></i>Detalle del Postulante</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="postulanteBody"></div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalUsuario" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalUsuarioTitle"><i class="bi bi-person me-2 text-primary"></i>Nuevo Usuario</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="formUsuario">
+                    <input type="hidden" id="editUserId">
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Nombre</label>
+                        <input type="text" class="form-control" id="usrNombre" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Email</label>
+                        <input type="email" class="form-control" id="usrEmail" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Rol</label>
+                        <select class="form-select" id="usrRol">
+                            <option value="Administrador">Administrador</option>
+                            <option value="Recepcionista">Recepcionista</option>
+                            <option value="Jefe Area">Jefe de &Aacute;rea</option>
+                            <option value="Ciudadano" selected>Ciudadano</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">DNI</label>
+                        <input type="text" class="form-control" id="usrDni" maxlength="8">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Contrase&ntilde;a <small class="text-muted">(dejar vac&iacute;o para mantener)</small></label>
+                        <input type="password" class="form-control" id="usrPassword" minlength="6">
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="usrActivo" checked>
+                        <label class="form-check-label small">Usuario activo</label>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" id="btnGuardarUsuario"><i class="bi bi-save me-1"></i> Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalCambioEstado" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-arrow-repeat me-2 text-primary"></i>Actualizar Estado - Postulante</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="editPostulanteId">
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Nuevo estado</label>
+                    <select class="form-select" id="selEstadoPostulante">
+                        <option value="Apto">Apto</option>
+                        <option value="En evaluacion">En evaluaci&oacute;n</option>
+                        <option value="No apto">No apto</option>
+                        <option value="Preseleccionado">Preseleccionado</option>
+                        <option value="Entrevistado">Entrevistado</option>
+                        <option value="Contratado">Contratado</option>
+                        <option value="Descartado">Descartado</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" id="btnGuardarEstadoPostulante"><i class="bi bi-check me-1"></i> Actualizar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="toastContainer" class="toast-container position-fixed top-0 end-0 p-3"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.8.1/socket.io.min.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+flask==3.1.1
+flask-cors==5.0.1
+flask-socketio==5.5.1
+flask-login==0.6.3
+python-socketio==5.12.1
+eventlet==0.39.1
+joblib==1.4.2
+scikit-learn==1.6.1
+pandas==2.2.3
+numpy==2.2.4
+pymysql==1.1.1
+bcrypt==5.0.0
+cryptography==44.0.1
+reportlab==4.5.1
+openpyxl==3.1.5
+pdfminer.six==20260107
+python-dotenv==1.2.2

@@ -1,0 +1,24 @@
+{
+  "total_ejemplos": 225,
+  "train_size": 180,
+  "test_size": 45,
+  "accuracy_area": 0.6,
+  "accuracy_prioridad": 0.5333,
+  "features": 2000,
+  "distribucion_area": {
+    "Comercializacion": 25,
+    "Defensa Civil": 25,
+    "Desarrollo Urbano": 25,
+    "Fiscalizacion": 25,
+    "Medio Ambiente": 25,
+    "Obras Publicas": 25,
+    "Registro Civil": 25,
+    "Rentas": 25,
+    "Salud": 25
+  },
+  "distribucion_prioridad": {
+    "Media": 98,
+    "Alta": 65,
+    "Baja": 62
+  }
+}
